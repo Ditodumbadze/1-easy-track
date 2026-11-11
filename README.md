@@ -1,59 +1,117 @@
 # EasyTrack
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+**EasyTrack** არის Angular-ზე შექმნილი დავალებების მართვის ვებაპლიკაცია. მისი საშუალებით მომხმარებელს შეუძლია გუნდის წევრის არჩევა, მისთვის განკუთვნილი დავალებების ნახვა, ახალი დავალების დამატება და დასრულებული დავალების სიიდან წაშლა.
 
-## Development server
+პროექტი აერთიანებს კომპონენტურ არქიტექტურას, TypeScript-ის ტიპებს, Angular-ის მონაცემთა კავშირსა და სერვისების გამოყენებას. ინტერფეისი ქართულენოვანია და სხვადასხვა ეკრანის ზომაზე ადაპტირდება.
 
-To start a local development server, run:
+> **პროექტის ამჟამინდელი ფარგლები:** ეს არის ფრონტენდის დემოაპლიკაცია. მომხმარებლები წინასწარ არის განსაზღვრული, ხოლო დავალებები ინახება იმავე ბრაუზერის `localStorage`-ში. სერვერული API, ავტორიზაცია და მონაცემთა ბაზა პროექტში ამ ეტაპზე არ არის.
 
-```bash
-ng serve
-```
+## ფუნქციები
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **მომხმარებლის არჩევა** — საწყისი ეკრანიდან აირჩიეთ მომხმარებელი და ნახეთ მასთან დაკავშირებული დავალებები.
+- **დავალებების გაფილტვრა** — არჩეული მომხმარებლის პანელში ჩანს მხოლოდ მის `userId`-თან დაკავშირებული დავალებები.
+- **ახალი დავალების შექმნა** — დაამატეთ სათაური, მოკლე აღწერა და დასრულების თარიღი.
+- **დავალების დასრულება** — წაშალეთ დასრულებული დავალება აქტიური დავალებების სიიდან.
+- **ლოკალური შენახვა** — დამატებული და წაშლილი დავალებები ინახება ბრაუზერის `localStorage`-ში და გვერდის განახლების შემდეგაც ხელმისაწვდომია იმავე ბრაუზერში.
+- **ადაპტირებადი ინტერფეისი** — განლაგება და სტილები მორგებულია მობილურისა და დიდი ეკრანებისთვის.
 
-## Code scaffolding
+## ტექნოლოგიები
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| ტექნოლოგია | გამოყენება |
+|---|---|
+| Angular 22 | ინტერფეისისა და აპლიკაციის კომპონენტური არქიტექტურა |
+| TypeScript 6 | აპლიკაციის ლოგიკა და მონაცემთა ტიპები |
+| HTML | კომპონენტების სტრუქტურა და Angular-ის შაბლონები |
+| CSS | გლობალური დიზაინი, კომპონენტების სტილები და responsive განლაგება |
+| Tailwind CSS 4 | პროექტში ჩართული სტილიზაციის ინფრასტრუქტურა |
+| RxJS 7 | Angular-ის ეკოსისტემის რეაქტიული პროგრამირების ბიბლიოთეკა |
+| Angular Forms | დავალების ფორმის ველებთან მონაცემების დაკავშირება |
+| Angular DatePipe | დავალების თარიღის ფორმატირებული ჩვენება |
+| Vitest | Angular CLI-ის ტესტირების გარემო |
 
-```bash
-ng generate component component-name
-```
+სტილები ძირითადად პროექტის CSS ფაილებშია დაწერილი; Tailwind CSS პროექტში ჩართულია, თუმცა ინტერფეისის დიზაინი Tailwind-ის utility კლასებზე არ არის აგებული.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## გაშვება ლოკალურად
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+საჭიროა Node.js-ისა და npm-ის დაყენებული ვერსიები, რომლებიც პროექტის Angular CLI-ის მოთხოვნებს აკმაყოფილებს.
 
 ```bash
-ng test
+git clone <repository-url>
+cd 1-easy-track
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+გაუშვით `npm start`-ით მიღებული მისამართი ბრაუზერში. Angular-ის განვითარების სერვერი ცვლილებებისას აპლიკაციას ავტომატურად განაახლებს.
 
-For end-to-end (e2e) testing, run:
+## ბრძანებები
 
-```bash
-ng e2e
+| ბრძანება | დანიშნულება |
+|---|---|
+| `npm start` | განვითარების სერვერის გაშვება (`ng serve`) |
+| `npm run build` | აპლიკაციის build (`ng build`) |
+| `npm run watch` | განვითარების რეჟიმში build-ის უწყვეტი განახლება |
+| `npm test` | პროექტში კონფიგურირებული Angular/Vitest ტესტების გაშვება |
+
+## როგორ მუშაობს აპლიკაცია
+
+1. `src/main.ts` Angular-ის `bootstrapApplication` ფუნქციით უშვებს მთავარ `App` კომპონენტს.
+2. `App` მომხმარებლების საწყის სიას `DUMMY_USERS`-დან იღებს და მართავს არჩეული მომხმარებლის ID-ს.
+3. მომხმარებლის არჩევისას `UserComponent` ID-ს `EventEmitter`-ით გადასცემს მშობელ კომპონენტს.
+4. არჩეული მომხმარებლის ID და სახელი გადაეცემა `TasksComponent`-ს `@Input`-ებით.
+5. `TasksComponent` `TasksService`-ს სთხოვს ამ მომხმარებლის დავალებებს.
+6. დავალების შექმნის ფორმა მონაცემებს Angular Forms-ით აკავშირებს; სერვისი ახალ დავალებას ამატებს და ცვლილებას `localStorage`-ში ინახავს.
+7. დავალების დასრულებისას `TaskComponent` სერვისს დავალების ID-ს გადასცემს; სერვისი სიიდან შლის მას და განახლებულ სიას ინახავს.
+
+## პროექტის სტრუქტურა
+
+```text
+src/
+├── app/
+│   ├── app.ts                    # აპლიკაციის მდგომარეობა და მომხმარებლის არჩევა
+│   ├── app.html                  # მთავარი გვერდის Angular შაბლონი
+│   ├── app.css                   # მთავარი გვერდის განლაგება
+│   ├── app.config.ts             # Angular-ის პროვაიდერები და router-ის კონფიგურაცია
+│   ├── app.routes.ts             # მარშრუტების კონფიგურაცია
+│   ├── dummy-users.ts            # დემო მომხმარებლების მონაცემები
+│   ├── header/                   # აპლიკაციის სათაური
+│   ├── user/                     # მომხმარებლის მოდელი და არჩევის კომპონენტი
+│   ├── shared/card/              # ხელახლა გამოყენებადი ბარათის კომპონენტი
+│   └── tasks/
+│       ├── tasks.service.ts       # დავალებების წამოღება, დამატება და წაშლა
+│       ├── tasks.component.*     # არჩეული მომხმარებლის დავალებების სია
+│       ├── task/                  # დავალების მოდელი და ბარათი
+│       └── new-task/              # ახალი დავალების ფორმა
+├── styles.css                    # გლობალური სტილები და დიზაინის ცვლადები
+├── index.html                    # HTML საწყისი დოკუმენტი
+└── main.ts                       # Angular აპლიკაციის საწყისი წერტილი
+public/
+├── task-management-logo.png      # აპლიკაციის ლოგო
+└── users/                        # დემო მომხმარებლების ავატარები
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular-ის კომპონენტებს აქვთ ცალკეული TypeScript, HTML და CSS ფაილები. `Task` და `NewTaskData` ინტერფეისები დავალების მონაცემების ფორმას განსაზღვრავს, ხოლო `User` ინტერფეისი — მომხმარებლისას.
 
-## Additional Resources
+## მონაცემები და შენახვა
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- მომხმარებლების დემო მონაცემები და ავატარები პროექტის `public/` და `src/app/dummy-users.ts` ფაილებშია.
+- საწყისი დავალებები განსაზღვრულია `TasksService`-ში.
+- დავალების ჩანაწერი შეიცავს `id`, `userId`, `title`, `summary` და `dueDate` ველებს.
+- აპლიკაციის საწყის ჩატვირთვაზე სერვისი `localStorage`-დან კითხულობს შენახულ დავალებებს; ცვლილებებისას განახლებულ სიას კვლავ იქ ინახავს.
+- `localStorage` კონკრეტული ბრაუზერისა და მოწყობილობის ფარგლებში მუშაობს. მონაცემები მომხმარებლებს შორის ან სხვადასხვა მოწყობილობაზე არ სინქრონდება.
+
+## შესაძლო შემდგომი განვითარება
+
+- სერვერული API და მონაცემთა ბაზა, რათა დავალებები სხვადასხვა მოწყობილობაზე სინქრონდებოდეს.
+- მომხმარებლის რეგისტრაცია, ავტორიზაცია და როლებზე დაფუძნებული წვდომა.
+- ფორმის ვალიდაცია და შეცდომის შეტყობინებები.
+- დავალების რედაქტირება, სტატუსები, ძიება და ფილტრაცია.
+- მეტი ავტომატიზებული ტესტი ძირითადი მომხმარებლის სცენარებისთვის.
+
+## პროექტის ავტორი
+
+**ავტორი:** [თქვენი სახელი]
+
+**GitHub:** [თქვენი GitHub პროფილის ბმული]
+
+პროფილის ბმულებისა და ავტორის სახელის შესავსებად შეცვალეთ ზემოთ მოცემული placeholder-ები.
