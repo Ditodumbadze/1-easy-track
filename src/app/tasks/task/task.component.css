@@ -1,0 +1,74 @@
+article {
+  position: relative;
+  padding: 1.1rem 1.15rem;
+  color: var(--color-ink);
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid #8a80e5;
+  border-radius: 0.9rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+article:hover {
+  border-color: #d7d4fa;
+  box-shadow: 0 8px 22px rgba(37, 43, 82, 0.06);
+  transform: translateY(-1px);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+time {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+
+p {
+  margin: 0.75rem 0 1rem;
+  color: #60667c;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.actions button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--color-brand-dark);
+  cursor: pointer;
+  background: #f0efff;
+  border: 1px solid #e6e3ff;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.actions button:hover {
+  color: #fff;
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.actions button:active {
+  background: var(--color-brand-dark);
+}
